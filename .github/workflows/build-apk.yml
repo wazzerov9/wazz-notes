@@ -33,7 +33,7 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: xnotes-debug-apk
+          name: wazz-notes-debug-apk
           path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
 
@@ -42,6 +42,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release delete apk-0.9.10-wz --yes --cleanup-tag || true
-          gh release create apk-0.9.10-wz app/build/outputs/apk/debug/app-debug.apk --title "xnotes 0.9.10-wz (pen width up to 60)" --notes "Debug build: pen Width maximum raised from 20 to 60, separate app id com.wazzerov.xnotes."
-          gh release view apk-0.9.10-wz --json assets --jq '.assets[] | "\(.name) \(.size) bytes"'
+          gh release delete apk-1.0-wz --yes --cleanup-tag || true
+          gh release create apk-1.0-wz app/build/outputs/apk/debug/app-debug.apk --title "wazz notes" --notes "wazz notes debug build."
+          gh release view apk-1.0-wz --json assets --jq '.assets[] | "\(.name) \(.size) bytes"'
