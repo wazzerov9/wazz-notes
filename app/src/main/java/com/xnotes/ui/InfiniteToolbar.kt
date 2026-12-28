@@ -87,7 +87,6 @@ fun InfiniteToolbar(
         trailing = {
             PinnedPensCluster(editor)
             PinCurrentButton(editor)
-            BarLiquidButton(editor)
             onClosePane?.let {
                 ClosePaneButton(it)
                 BarEndGap()
