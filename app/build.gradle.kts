@@ -22,7 +22,7 @@ android {
     ndkVersion = "27.0.12077973"
 
     defaultConfig {
-        applicationId = "com.wazzerov.xnotes"
+        applicationId = "com.wazzerov.wazznotes"
         minSdk = 26
         targetSdk = 36
         versionCode = 75
