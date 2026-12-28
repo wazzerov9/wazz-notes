@@ -70,6 +70,7 @@ import com.xnotes.ui.glass.glass
 import com.xnotes.ui.theme.LocalPalette
 import com.xnotes.ui.theme.toComposeColor
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.foundation.shape.RoundedCornerShape
 
 /** The toolbar look from Preferences, provided once above both panes. */
 val LocalToolbarLook = staticCompositionLocalOf { ToolbarLook() }
@@ -426,13 +427,18 @@ internal fun Modifier.barPill(): Modifier {
     val ctx = LocalContext.current
     BarTint.ensure(ctx)
     val tint = BarTint.value
-    val shape = MaterialTheme.shapes.large
+    // ryz: the prototype's pill - a 28dp radius with a soft drop shadow and a white hairline.
+    val shape = RoundedCornerShape(28.dp)
     if (com.xnotes.ui.glass.glassHere()) {
         val glassed = glass(shape).clip(shape)
         return if (tint == null) glassed else glassed.background(tint.toComposeColor().copy(alpha = 0.45f), shape)
     }
     val fill = tint?.toComposeColor() ?: palette.panel.toComposeColor()
-    return shadow(6.dp, shape).clip(shape).background(fill).border(1.dp, palette.border.toComposeColor(), shape)
+    return shadow(18.dp, shape, ambientColor = androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.20f), spotColor = androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.28f))
+        .clip(shape)
+        .background(fill)
+        .border(0.5.dp, androidx.compose.ui.graphics.Color.White.copy(alpha = 0.25f), shape)
+        .border(1.dp, palette.border.toComposeColor(), shape)
 }
 
 /** Light docks white strips beside white pages, so a hairline on the strip's [side] facing them keeps the two apart. */
