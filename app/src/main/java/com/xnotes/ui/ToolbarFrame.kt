@@ -427,8 +427,9 @@ internal fun Modifier.barPill(): Modifier {
     val ctx = LocalContext.current
     BarTint.ensure(ctx)
     val tint = BarTint.value
-    // ryz: the prototype's pill - a 28dp radius with a soft drop shadow and a white hairline.
-    val shape = RoundedCornerShape(28.dp)
+    // ryz: the prototype's pill, and a true pill at every bar size - the radius is half the bar's
+    // own thickness, so a phone and a tablet get the same shape rather than a fixed 28dp.
+    val shape = RoundedCornerShape(LocalBar.current.thickness / 2)
     if (com.xnotes.ui.glass.glassHere()) {
         val glassed = glass(shape).clip(shape)
         return if (tint == null) glassed else glassed.background(tint.toComposeColor().copy(alpha = 0.45f), shape)
