@@ -219,7 +219,7 @@ class MainActivity : Activity() {
         var pages = 1
         try {
             ParcelFileDescriptor.open(dest, ParcelFileDescriptor.MODE_READ_ONLY).use { fd ->
-                PdfRenderer(fd).use { pages = it.pageCount } }
+                val r = PdfRenderer(fd); pages = r.pageCount; r.close() }
         } catch (e: Exception) { }
         val n = Note(id, name, "pdf", folder, pages, "Blank", Color.WHITE, 0, System.currentTimeMillis())
         notes.add(n); save(); openNote(n)
@@ -229,12 +229,11 @@ class MainActivity : Activity() {
         if (n.kind != "pdf") return null
         return try {
             ParcelFileDescriptor.open(File(filesDir, "${n.id}.pdf"), ParcelFileDescriptor.MODE_READ_ONLY).use { fd ->
-                PdfRenderer(fd).use { r ->
-                    r.openPage(0).use { p ->
-                        val b = Bitmap.createBitmap(340, (340f * p.height / p.width).toInt().coerceIn(200, 480), Bitmap.Config.ARGB_8888)
-                        b.eraseColor(Color.WHITE); p.render(b, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY); b
-                    }
-                }
+                val r = PdfRenderer(fd)
+                val p = r.openPage(0)
+                val b = Bitmap.createBitmap(340, (340f * p.height / p.width).toInt().coerceIn(200, 480), Bitmap.Config.ARGB_8888)
+                b.eraseColor(Color.WHITE); p.render(b, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)
+                p.close(); r.close(); b
             }
         } catch (e: Exception) { null }
     }
