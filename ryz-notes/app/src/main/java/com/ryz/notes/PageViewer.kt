@@ -75,7 +75,7 @@ class PageViewer(ctx: Context, private val note: Note, private val onChange: () 
         val key = "$i@${(zoom * 4).roundToInt()}"
         cache[key]?.let { return it }
         return try {
-            r.openPage(i).use { p ->
+            val p = r.openPage(i); try {
                 // Render at zoom scale, capped by a pixel budget; region is the page
                 // but resolution follows zoom so it never upscales a small bitmap.
                 val targetW = (pageW() * zoom).toInt().coerceIn(200, 4096)
@@ -85,7 +85,7 @@ class PageViewer(ctx: Context, private val note: Note, private val onChange: () 
                 p.render(b, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)
                 if (cache.size > 8) { cache.values.first().recycle(); cache.remove(cache.keys.first()) }
                 cache[key] = b; b
-            }
+            } finally { p.close() }
         } catch (e: Exception) { null }
     }
 
