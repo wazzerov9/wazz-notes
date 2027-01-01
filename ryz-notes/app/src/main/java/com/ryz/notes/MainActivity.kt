@@ -254,8 +254,8 @@ class MainActivity : Activity() {
         }
         when (pattern) {
             "Cornell Lined", "Cornell Grid", "Sidebar" -> c.drawLine(w * 0.28f, 0f, w * 0.28f, h.toFloat(),
-                Paint().apply { color = 0xFFFF6B6B.toInt(); strokeWidth = 2f })
-            "McKinsey" -> { c.drawRect(0f, 0f, w.toFloat(), h * 0.12f, Paint().apply { color = blue })
+                Paint().apply { this.color = 0xFFFF6B6B.toInt(); strokeWidth = 2f })
+            "McKinsey" -> { c.drawRect(0f, 0f, w.toFloat(), h * 0.12f, Paint().apply { this.color = blue })
                 var y = h * 0.18f; while (y < h) { c.drawLine(0f, y, w.toFloat(), y, line); y += step } }
             "Two-Column 1", "Two-Column 2" -> c.drawLine(w / 2f, 0f, w / 2f, h.toFloat(), line)
             "Three-Column" -> { c.drawLine(w / 3f, 0f, w / 3f, h.toFloat(), line); c.drawLine(2 * w / 3f, 0f, 2 * w / 3f, h.toFloat(), line) }
